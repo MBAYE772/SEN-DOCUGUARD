@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEN-DOCUGUARD</title>
+<style>
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+/* Background animé */
+body {
+    min-height:100vh;
+    background: linear-gradient(120deg, #1e3c72, #2a5298, #ffffff);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:30px 15px;
+    color:#fff;
+}
+
+@keyframes gradientBG {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Logo immersif */
+.logo {
+    font-size:2.5em;
+    font-weight:bold;
+    letter-spacing:2px;
+    text-shadow:0 0 10px rgba(0,0,0,0.5),0 0 20px rgba(0,150,255,0.5);
+    margin-bottom:20px;
+    text-align:center;
+    perspective:1500px;
+}
+.logo span {
+    display:inline-block;
+    transition: transform 0.5s, text-shadow 0.5s;
+}
+.logo:hover span {
+    transform: rotateY(25deg) rotateX(10deg) scale(1.3);
+    text-shadow: 0 0 20px rgba(0,255,255,0.8), 0 0 30px rgba(0,150,255,0.6);
+}
+
+/* Bienvenue */
+.welcome {
+    font-size:1.3em;
+    text-align:center;
+    margin-bottom:30px;
+    text-shadow:1px 1px 5px rgba(0,0,0,0.4);
+}
+
+/* Container formulaire 3D flottant */
+.form-container {
+    background: rgba(255,255,255,0.1);
+    padding:25px;
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    width:100%;
+    max-width:450px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+.form-container:hover {
+    transform: rotateY(10deg) rotateX(5deg) translateZ(10px);
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+}
+
+/* Input fichier */
+input[type="file"] {
+    padding:12px;
+    border-radius:12px;
+    border:none;
+    cursor:pointer;
+    font-size:1em;
+    transition: transform 0.3s, box-shadow 0.3s;
+    width:100%;
+    background: rgba(255,255,255,0.2);
+    color:#fff;
+}
+input[type="file"]:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+}
+
+/* Boutons 3D immersif */
+button {
+    padding:14px;
+    border:none;
+    border-radius:15px;
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    color:#fff;
+    font-size:1em;
+    font-weight:bold;
+    cursor:pointer;
+    transition: transform 0.4s, box-shadow 0.4s, filter 0.3s;
+    width:100%;
+    perspective:1200px;
+}
+button:hover {
+    transform: rotateX(12deg) rotateY(5deg) translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    filter: brightness(1.2);
+}
+#startScan { background: linear-gradient(45deg, #ff7e5f, #feb47b); }
+
+/* Aperçu scan 3D */
+#preview {
+    margin-top:10px;
+    max-width:100%;
+    border-radius:15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display:none;
+    transform: translateZ(0);
+    transition: transform 0.5s, box-shadow 0.5s;
+}
+#preview:hover {
+    transform: translateZ(10px) rotateY(5deg);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+/* Video scan */
+#scanner {
+    display:none;
+    width:100%;
+    border-radius:15px;
+    margin-top:10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Résultat 3D */
+.result {
+    margin-top:15px;
+    padding:15px;
+    border-radius:15px;
+    background: rgba(255,255,255,0.2);
+    text-align:left;
+    min-height:70px;
+    font-weight:bold;
+    color:#fff;
+    text-shadow:1px 1px 3px rgba(0,0,0,0.5);
+    white-space:pre-line;
+    transform-style: preserve-3d;
+    transition: transform 0.5s, box-shadow 0.5s;
+}
+.result:hover {
+    transform: rotateY(5deg) rotateX(3deg) translateZ(5px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.6);
+}
+
+/* Footer */
+footer {
+    margin-top:40px;
+    font-size:0.9em;
+    color:#f0f0f0;
+    text-align:center;
+}
+
+/* Responsive mobile */
+@media(max-width:480px){
+    .logo { font-size:2em; }
+    .welcome { font-size:1em; }
+    button { font-size:0.95em; padding:12px; }
+    input[type="file"] { font-size:0.95em; padding:10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="logo"><span>SEN-</span><span>DOCU</span><span>GUARD</span></div>
+<div class="welcome">Bienvenue dans la plateforme de vérification de documents</div>
+
+<div class="form-container">
+    <label for="fileUpload">Choisissez un document à vérifier :</label>
+    <input type="file" id="fileUpload" accept=".pdf,.jpg,.png,.doc,.docx">
+
+    <button onclick="verifierDocument()">Vérifier le document</button>
+
+    <hr style="border:1px dashed rgba(255,255,255,0.3);">
+
+    <button id="startScan">Scanner un document via Webcam</button>
+    <video id="scanner" autoplay></video>
+    <canvas id="canvas" style="display:none;"></canvas>
+
+    <img id="preview" src="" alt="Aperçu du document scanné">
+
+    <div class="result" id="result">Résultats affichés ici...</div>
+</div>
+
+<footer>&copy; 2026 SEN-DOCUGUARD. Tous droits réservés.</footer>
+
+<script>
+// Simulation d'analyse IA (à remplacer par back-end réel)
+async function verifierDocument() {
+    const fileInput = document.getElementById('fileUpload');
+    const resultDiv = document.getElementById('result');
+    resultDiv.style.backgroundColor = "rgba(255,255,255,0.2)";
+
+    if (!fileInput.files.length) {
+        resultDiv.textContent = "⚠ Veuillez sélectionner un fichier !";
+        return;
+    }
+
+    const file = fileInput.files[0];
+
+    // 🔹 Simulation IA : type de document
+    let typeDoc = "Document inconnu";
+    if(file.name.toLowerCase().includes("facture")) typeDoc = "Facture";
+    else if(file.name.toLowerCase().includes("contrat")) typeDoc = "Contrat";
+    else if(file.name.toLowerCase().includes("reçu")) typeDoc = "Reçu";
+
+    // 🔹 Simulation IA : liste d'erreurs
+    const erreursSimulees = [
+        "Nom manquant",
+        "Date invalide",
+        "Montant incorrect",
+        "Signature absente",
+        "Document incomplet"
+    ];
+
+    // Aléatoire pour simulation
+    const nbErreurs = Math.floor(Math.random()*3); 
+    let texteResult = `Type du document : ${typeDoc}\nDocument : ${file.name}\n`;
+    if(nbErreurs===0){
+        texteResult += "✅ Document valide, toutes les règles respectées !";
+        resultDiv.style.backgroundColor="rgba(0,255,0,0.2)";
+    } else {
+        texteResult += "❌ Erreurs détectées :\n";
+        for(let i=0;i<nbErreurs;i++){
+            texteResult += "- "+ erreursSimulees[Math.floor(Math.random()*erreursSimulees.length)] + "\n";
+        }
+        resultDiv.style.backgroundColor="rgba(255,0,0,0.2)";
+    }
+    resultDiv.textContent = texteResult;
+}
+
+// Scanner via webcam
+const startScanBtn = document.getElementById('startScan');
+const video = document.getElementById('scanner');
+const canvas = document.getElementById('canvas');
+const preview = document.getElementById('preview');
+const resultDiv = document.getElementById('result');
+
+startScanBtn.addEventListener('click', async () => {
+    if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+        try{
+            const stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"environment" } });
+            video.srcObject = stream;
+            video.style.display='block';
+            resultDiv.textContent = "📷 Positionnez le document et attendez 5 secondes...";
+
+            setTimeout(()=>{
+                canvas.width=video.videoWidth;
+                canvas.height=video.videoHeight;
+                canvas.getContext('2d').drawImage(video,0,0);
+                const imgData = canvas.toDataURL('image/png');
+                preview.src = imgData;
+                preview.style.display='block';
+                video.style.display='none';
+                stream.getTracks().forEach(track => track.stop());
+                resultDiv.textContent = "📄 Document scanné prêt pour vérification !";
+                resultDiv.style.backgroundColor="rgba(0,0,255,0.2)";
+            },5000);
+        }catch(err){
+            alert("Erreur d'accès à la caméra : " + err);
+        }
+    }else{
+        alert("Votre navigateur ne supporte pas la capture vidéo !");
+    }
+});
+</script>
+
+</body>
+</html>
